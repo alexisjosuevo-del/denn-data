@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DocuGuard | Conservación, Restauración y Gestión Documental Digital</title>
+  <meta name="description" content="Empresa líder en conservación, restauración, digitalización y gestión documental con almacenamiento seguro en la nube." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+  <style>
+    :root{--bg:#050b18;--card:#0d1a2e;--card2:#0f2040;--a1:#00d4ff;--a2:#7c3aed;--a3:#06b6d4;--ag:#10d48e;--aa:#f59e0b;--ar:#ef4444;--tp:#e8f4fd;--ts:#8ba7c7;--tm:#4a6080;--bo:rgba(0,212,255,.15);--bh:rgba(0,212,255,.45);--gl:rgba(13,26,46,.85);--glow:0 0 40px rgba(0,212,255,.12);--r:16px;--rs:10px;--tr:all .3s cubic-bezier(.4,0,.2,1)}
+    *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+    body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tp);min-height:100vh;overflow-x:hidden}
+    ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--a2);border-radius:3px}
+    .bg-mesh{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 80% 60% at 20% 10%,rgba(0,212,255,.06) 0%,transparent 60%),radial-gradient(ellipse 60% 50% at 80% 90%,rgba(124,58,237,.07) 0%,transparent 60%)}
+    .bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(0,212,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.03) 1px,transparent 1px);background-size:60px 60px}
+    .app{position:relative;z-index:1;display:flex;min-height:100vh}
+    /* SIDEBAR */
+    #sb{width:260px;min-width:260px;background:var(--gl);border-right:1px solid var(--bo);backdrop-filter:blur(20px);position:fixed;top:0;left:0;bottom:0;display:flex;flex-direction:column;z-index:100;transition:transform .3s ease}
+    .sb-logo{padding:24px 20px;border-bottom:1px solid var(--bo);display:flex;align-items:center;gap:12px}
+    .logo-ic{width:44px;height:44px;background:linear-gradient(135deg,var(--a1),var(--a2));border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .logo-tx{font-size:20px;font-weight:800;letter-spacing:-.5px}.logo-tx span{color:var(--a1)}
+    .logo-sub{font-size:10px;color:var(--tm);letter-spacing:1px;text-transform:uppercase}
+    .sb-nav{flex:1;padding:16px 12px;overflow-y:auto}
+    .nav-sec{margin-bottom:8px}
+    .nav-sec-lbl{font-size:10px;font-weight:700;color:var(--tm);letter-spacing:1.5px;text-transform:uppercase;padding:12px 10px 6px}
+    .ni{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:var(--rs);cursor:pointer;transition:var(--tr);color:var(--ts);font-size:14px;font-weight:500;position:relative;overflow:hidden;border:1px solid transparent}
+    .ni:hover{background:rgba(0,212,255,.08);color:var(--tp);border-color:var(--bo)}
+    .ni.on{background:linear-gradient(135deg,rgba(0,212,255,.15),rgba(124,58,237,.1));color:var(--a1);border-color:rgba(0,212,255,.3)}
+    .ni.on::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,var(--a1),var(--a2));border-radius:0 3px 3px 0}
+    .ni .material-icons-round{font-size:20px;flex-shrink:0}
+    .nbadge{margin-left:auto;background:var(--a2);color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;min-width:22px;text-align:center}
+    .sb-ft{padding:16px 12px;border-top:1px solid var(--bo)}
+    .u-info{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--rs);background:rgba(0,212,255,.05);cursor:pointer;transition:var(--tr)}
+    .u-info:hover{background:rgba(0,212,255,.1)}
+    .u-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0}
+    .u-name{font-size:13px;font-weight:600}.u-role{font-size:11px;color:var(--tm)}
+    /* MAIN */
+    .main{margin-left:260px;flex:1;display:flex;flex-direction:column;min-height:100vh}
+    /* TOPBAR */
+    .topbar{background:var(--gl);backdrop-filter:blur(20px);border-bottom:1px solid var(--bo);padding:16px 32px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:50}
+    .tb-title{font-size:20px;font-weight:700;flex:1}.tb-title span{color:var(--a1)}
+    .srch{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid var(--bo);border-radius:50px;padding:9px 18px;width:280px;transition:var(--tr)}
+    .srch:focus-within{border-color:var(--a1);background:rgba(0,212,255,.05)}
+    .srch input{background:transparent;border:none;outline:none;color:var(--tp);font-size:13px;width:100%}
+    .srch input::placeholder{color:var(--tm)}
+    .srch .material-icons-round{color:var(--tm);font-size:18px}
+    .tb-acts{display:flex;gap:10px}
+    .ic-btn{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid var(--bo);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--tr);color:var(--ts);position:relative}
+    .ic-btn:hover{background:rgba(0,212,255,.1);border-color:var(--a1);color:var(--a1)}
+    .ndot{position:absolute;top:6px;right:6px;width:8px;height:8px;background:var(--ar);border-radius:50%;border:2px solid var(--bg)}
+    .hbtn{display:none;background:none;border:none;color:var(--tp);cursor:pointer;padding:4px}
+    /* PAGES */
+    .pc{padding:32px;flex:1}.pg{display:none}.pg.on{display:block}
+    /* CARDS */
+    .card{background:var(--card);border:1px solid var(--bo);border-radius:var(--r);padding:24px;transition:var(--tr)}
+    .card:hover{border-color:var(--bh);box-shadow:var(--glow)}
+    /* STAT */
+    .sg{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:28px}
+    .sc{background:var(--card);border:1px solid var(--bo);border-radius:var(--r);padding:22px;display:flex;align-items:center;gap:16px;transition:var(--tr);cursor:default;position:relative;overflow:hidden}
+    .sc::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 60%,rgba(255,255,255,.02));pointer-events:none}
+    .sc:hover{transform:translateY(-3px);box-shadow:var(--glow);border-color:var(--bh)}
+    .si{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+    .si.b{background:rgba(0,212,255,.12);color:var(--a1)}.si.p{background:rgba(124,58,237,.12);color:var(--a2)}.si.g{background:rgba(16,212,142,.12);color:var(--ag)}.si.a{background:rgba(245,158,11,.12);color:var(--aa)}
+    .sv{font-size:28px;font-weight:800;line-height:1}.sl{font-size:12px;color:var(--tm);margin-top:4px;font-weight:500}
+    .sd{font-size:12px;margin-top:6px;font-weight:600}.sd.up{color:var(--ag)}.sd.dn{color:var(--ar)}
+    /* GRID */
+    .g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .stit{font-size:18px;font-weight:700;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+    .stit .material-icons-round{color:var(--a1);font-size:22px}
+    /* PROCESS */
+    .psteps{display:flex;gap:8px;margin-bottom:28px;overflow-x:auto;padding-bottom:8px}
+    .psi{flex:1;min-width:90px;text-align:center;padding:14px 10px;border-radius:var(--rs);background:var(--card);border:1px solid var(--bo);transition:var(--tr);cursor:pointer;position:relative}
+    .psi:not(:last-child)::after{content:'→';position:absolute;right:-14px;top:50%;transform:translateY(-50%);color:var(--tm);font-size:16px;z-index:2}
+    .psi.done{border-color:var(--ag);background:rgba(16,212,142,.06)}.psi.cur{border-color:var(--a1);background:rgba(0,212,255,.08)}.psi.pnd{opacity:.5}
+    .pnum{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin:0 auto 8px}
+    .psi.done .pnum{background:var(--ag);color:#fff}.psi.cur .pnum{background:var(--a1);color:var(--bg)}.psi.pnd .pnum{background:var(--card2);color:var(--tm);border:1px solid var(--bo)}
+    .plbl{font-size:11px;font-weight:600;line-height:1.3}
+    /* TABLE */
+    .dt{width:100%;border-collapse:collapse}
+    .dt th{text-align:left;padding:12px 16px;font-size:11px;font-weight:700;color:var(--tm);letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid var(--bo)}
+    .dt td{padding:14px 16px;font-size:13px;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:middle}
+    .dt tr:last-child td{border-bottom:none}.dt tr:hover td{background:rgba(0,212,255,.03)}
+    .tbg{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600}
+    .tbg.pdf{background:rgba(239,68,68,.15);color:#f87171}.tbg.img{background:rgba(16,212,142,.15);color:#10d48e}.tbg.doc{background:rgba(0,212,255,.15);color:var(--a1)}.tbg.xls{background:rgba(245,158,11,.15);color:var(--aa)}
+    .dstat{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600}
+    .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+    .dot-g{background:var(--ag)}.dot-a{background:var(--aa)}.dot-b{background:var(--a1)}.dot-r{background:var(--ar)}
+    .abt{background:transparent;border:1px solid var(--bo);color:var(--ts);border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer;transition:var(--tr);font-family:'Inter',sans-serif;display:inline-flex;align-items:center;gap:4px}
+    .abt:hover{border-color:var(--a1);color:var(--a1);background:rgba(0,212,255,.06)}.abt.del:hover{border-color:var(--ar);color:var(--ar);background:rgba(239,68,68,.06)}
+    /* UPLOAD */
+    .upz{border:2px dashed var(--bo);border-radius:var(--r);padding:48px 24px;text-align:center;transition:var(--tr);cursor:pointer}
+    .upz:hover,.upz.dv{border-color:var(--a1);background:rgba(0,212,255,.04)}
+    .uic{font-size:48px;color:var(--a1);margin-bottom:12px}.utit{font-size:16px;font-weight:700;margin-bottom:6px}.usub{font-size:13px;color:var(--tm);margin-bottom:20px}
+    /* BUTTONS */
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:50px;font-size:14px;font-weight:600;cursor:pointer;transition:var(--tr);border:none;font-family:'Inter',sans-serif;white-space:nowrap}
+    .btn-p{background:linear-gradient(135deg,var(--a1),var(--a3));color:var(--bg)}.btn-p:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,212,255,.35)}
+    .btn-s{background:transparent;border:1px solid var(--bo);color:var(--ts)}.btn-s:hover{border-color:var(--a1);color:var(--a1)}
+    .btn-d{background:rgba(239,68,68,.12);color:var(--ar);border:1px solid rgba(239,68,68,.3)}.btn-d:hover{background:rgba(239,68,68,.25);transform:translateY(-1px)}
+    .btn .material-icons-round{font-size:18px}
+    /* FORM */
+    .fg{margin-bottom:18px}.fl{display:block;font-size:12px;font-weight:600;color:var(--tm);margin-bottom:8px;letter-spacing:.5px;text-transform:uppercase}
+    .fc{width:100%;padding:12px 16px;background:rgba(255,255,255,.04);border:1px solid var(--bo);border-radius:10px;color:var(--tp);font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:var(--tr)}
+    .fc:focus{border-color:var(--a1);background:rgba(0,212,255,.05);box-shadow:0 0 0 3px rgba(0,212,255,.08)}.fc option{background:var(--card2)}
+    textarea.fc{resize:vertical;min-height:100px}
+    /* MODAL */
+    .mo{display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px}
+    .mo.op{display:flex}
+    .md{background:var(--card2);border:1px solid var(--bo);border-radius:20px;padding:32px;width:100%;max-width:520px;position:relative;animation:mIn .3s cubic-bezier(.34,1.56,.64,1);max-height:90vh;overflow-y:auto}
+    @keyframes mIn{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+    .md-title{font-size:20px;font-weight:700;margin-bottom:24px;display:flex;align-items:center;gap:10px}
+    .md-title .material-icons-round{color:var(--a1)}
+    .md-close{position:absolute;top:20px;right:20px;background:rgba(255,255,255,.07);border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;color:var(--ts);display:flex;align-items:center;justify-content:center;font-size:18px;transition:var(--tr)}
+    .md-close:hover{background:rgba(239,68,68,.15);color:var(--ar)}
+    .md-ft{display:flex;gap:12px;justify-content:flex-end;margin-top:24px;padding-top:20px;border-top:1px solid var(--bo)}
+    /* TOAST */
+    #tc{position:fixed;bottom:32px;right:32px;z-index:9999;display:flex;flex-direction:column;gap:10px}
+    .tst{min-width:280px;padding:14px 20px;border-radius:12px;display:flex;align-items:center;gap:12px;animation:tIn .3s ease;font-size:14px;font-weight:500;backdrop-filter:blur(12px);box-shadow:0 8px 32px rgba(0,0,0,.3)}
+    @keyframes tIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+    .tst.ok{background:rgba(16,212,142,.15);border:1px solid rgba(16,212,142,.35);color:#10d48e}
+    .tst.er{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.35);color:#f87171}
+    .tst.in{background:rgba(0,212,255,.12);border:1px solid rgba(0,212,255,.3);color:var(--a1)}
+    .tst.wa{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.3);color:var(--aa)}
+    /* ORG */
+    .org{display:flex;flex-direction:column;align-items:center;gap:0}
+    .org-lvl{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+    .onode{padding:14px 20px;border-radius:12px;text-align:center;min-width:140px;background:var(--card2);border:1px solid var(--bo);transition:var(--tr);cursor:default}
+    .onode:hover{border-color:var(--a1);transform:translateY(-2px);box-shadow:var(--glow)}
+    .onode.top{background:linear-gradient(135deg,rgba(0,212,255,.15),rgba(124,58,237,.1));border-color:rgba(0,212,255,.4)}
+    .ont{font-size:13px;font-weight:700}.ons{font-size:11px;color:var(--tm);margin-top:3px}
+    .oline{width:2px;height:32px;background:var(--bo);margin:0 auto}
+    /* PROGRESS */
+    .pb{height:6px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;margin-top:8px}
+    .pf{height:100%;border-radius:3px;transition:width .8s ease}
+    .pf-b{background:linear-gradient(90deg,var(--a1),var(--a3))}.pf-p{background:linear-gradient(90deg,var(--a2),#a855f7)}.pf-g{background:linear-gradient(90deg,var(--ag),#34d399)}.pf-a{background:linear-gradient(90deg,var(--aa),#fbbf24)}
+    /* SECURITY TOGGLE */
+    .seci{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+    .seci:last-child{border-bottom:none}
+    .tgl{width:44px;height:24px;background:rgba(255,255,255,.1);border-radius:12px;position:relative;cursor:pointer;transition:var(--tr);flex-shrink:0}
+    .tgl.on{background:linear-gradient(135deg,var(--a1),var(--a3))}.tgl::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;background:#fff;border-radius:50%;transition:var(--tr)}.tgl.on::after{transform:translateX(20px)}
+    /* CLIENTS */
+    .cg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .cc{background:var(--card);border:1px solid var(--bo);border-radius:var(--r);padding:20px;text-align:center;transition:var(--tr);cursor:default}
+    .cc:hover{border-color:var(--bh);transform:translateY(-3px);box-shadow:var(--glow)}
+    .cicon{font-size:32px;margin-bottom:10px}.cname{font-size:14px;font-weight:700;margin-bottom:4px}.ccnt{font-size:12px;color:var(--tm)}
+    /* NOTIFS */
+    .ni2{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.04)}.ni2:last-child{border-bottom:none}
+    .nd2{width:36px;height:36px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px}
+    .nm{font-size:13px}.nt{font-size:11px;color:var(--tm);margin-top:2px}
+    /* CHART */
+    .cbars{display:flex;align-items:flex-end;gap:8px;height:140px;padding-top:10px}
+    .cbc{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1}
+    .cb{width:100%;border-radius:6px 6px 0 0;background:linear-gradient(to top,var(--a2),var(--a1));transition:height .8s cubic-bezier(.4,0,.2,1);min-height:4px;cursor:pointer;position:relative}
+    .cb:hover{opacity:.8}.cb:hover::after{content:attr(data-val);position:absolute;top:-26px;left:50%;transform:translateX(-50%);background:var(--card2);color:var(--tp);font-size:11px;padding:3px 8px;border-radius:6px;border:1px solid var(--bo);white-space:nowrap}
+    .clbl{font-size:11px;color:var(--tm)}
+    /* CHECKLIST */
+    .chkl{display:flex;flex-direction:column;gap:10px}
+    .chi{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--bo);cursor:pointer;transition:var(--tr)}
+    .chi.ck{background:rgba(16,212,142,.07);border-color:rgba(16,212,142,.3)}
+    .chb{width:20px;height:20px;border-radius:6px;border:2px solid var(--bo);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:var(--tr)}
+    .chi.ck .chb{background:var(--ag);border-color:var(--ag)}.chi.ck .chb::after{content:'✓';font-size:14px;color:#fff}
+    .chlbl{font-size:13px;font-weight:500}
+    /* FILTER */
+    .frow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+    .fchip{padding:7px 16px;border-radius:50px;font-size:12px;font-weight:600;border:1px solid var(--bo);background:transparent;color:var(--tm);cursor:pointer;transition:var(--tr)}
+    .fchip.on{border-color:var(--a1);background:rgba(0,212,255,.1);color:var(--a1)}.fchip:hover{border-color:var(--bh);color:var(--tp)}
+    /* TAGS */
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .tag{padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.2);color:var(--a1);cursor:default}
+    /* LOGIN */
+    #lgn{display:none;position:fixed;inset:0;z-index:9000;background:var(--bg);align-items:center;justify-content:center}
+    #lgn.v{display:flex}
+    .lcard{background:var(--card);border:1px solid var(--bo);border-radius:24px;padding:48px 40px;width:100%;max-width:440px;box-shadow:var(--glow)}
+    .ltit{font-size:24px;font-weight:800;text-align:center;margin-bottom:4px}.lsub{font-size:13px;color:var(--tm);text-align:center;margin-bottom:32px}
+    .lic{width:64px;height:64px;border-radius:20px;margin:0 auto 16px;background:linear-gradient(135deg,var(--a1),var(--a2));display:flex;align-items:center;justify-content:center}
+    .tfa{text-align:center;padding:20px 0}.tfacode{display:flex;gap:10px;justify-content:center;margin:16px 0}
+    .tfai{width:52px;height:56px;text-align:center;font-size:22px;font-weight:700;background:rgba(255,255,255,.05);border:1px solid var(--bo);border-radius:12px;color:var(--tp);font-family:'Inter',sans-serif;outline:none;transition:var(--tr)}
+    .tfai:focus{border-color:var(--a1);background:rgba(0,212,255,.07)}
+    .remrow{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;font-size:13px}
+    .remrow a{color:var(--a1);text-decoration:none}
+    /* RESPONSIVE */
+    @media(max-width:1100px){.sg{grid-template-columns:repeat(2,1fr)}.cg{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}}
+    @media(max-width:900px){#sb{transform:translateX(-100%)}#sb.op{transform:translateX(0)}.main{margin-left:0}.hbtn{display:flex}.srch{width:200px}}
+    @media(max-width:640px){.sg{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}.cg{grid-template-columns:repeat(2,1fr)}.pc{padding:20px}.topbar{padding:12px 16px}.srch{width:160px}}
+  </style>
+</head>
+<body>
+  <div class="bg-mesh"></div><div class="bg-grid"></div>
+  
+  <!-- LOGIN -->
+  <div id="lgn" class="v">
+    <div class="lcard">
+      <div class="lic"><span class="material-icons-round" style="color:#fff;font-size:32px">security</span></div>
+      <div class="ltit">DocuGuard</div>
+      <div class="lsub">Acceso Seguro al Sistema</div>
+      <div id="lf1">
+        <div class="fg"><label class="fl">Usuario</label><input type="text" id="lu" class="fc" placeholder="admin" value="admin" /></div>
+        <div class="fg"><label class="fl">Contraseña</label><input type="password" id="lp" class="fc" placeholder="••••••••" value="admin123" /></div>
+        <div class="remrow"><label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" checked /> Recordarme</label><a href="#">¿Olvidó su contraseña?</a></div>
+        <button class="btn btn-p" style="width:100%;justify-content:center;padding:14px" onclick="lgnStep2()">Continuar <span class="material-icons-round">arrow_forward</span></button>
+      </div>
+      <div id="lf2" class="tfa" style="display:none">
+        <div class="fg"><label class="fl">Autenticación de Dos Factores</label><p style="font-size:13px;color:var(--tm);margin-bottom:10px">Ingrese el código de 6 dígitos enviado a su dispositivo.</p>
+        <div class="tfacode">
+          <input type="text" class="tfai" maxlength="1" onkeyup="tfaNext(this,0)" autofocus />
+          <input type="text" class="tfai" maxlength="1" onkeyup="tfaNext(this,1)" />
+          <input type="text" class="tfai" maxlength="1" onkeyup="tfaNext(this,2)" />
+          <input type="text" class="tfai" maxlength="1" onkeyup="tfaNext(this,3)" />
+          <input type="text" class="tfai" maxlength="1" onkeyup="tfaNext(this,4)" />
+          <input type="text" class="tfai" maxlength="1" onkeyup="tfaNext(this,5)" />
+        </div></div>
+        <button class="btn btn-p" style="width:100%;justify-content:center;padding:14px" onclick="doLgn()">Verificar e Ingresar</button>
+        <button class="btn btn-s" style="width:100%;justify-content:center;padding:14px;margin-top:12px" onclick="lgnBack()">Volver</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app">
+    <!-- SIDEBAR -->
+    <div id="sb">
+      <div class="sb-logo"><div class="logo-ic"><span class="material-icons-round" style="color:#fff">shield</span></div><div><div class="logo-tx">Docu<span>Guard</span></div><div class="logo-sub">Gestión Digital</div></div></div>
+      <div class="sb-nav">
+        <div class="nav-sec"><div class="nav-sec-lbl">Principal</div>
+          <div class="ni on" onclick="nav('dash')"><span class="material-icons-round">dashboard</span> Resumen</div>
+          <div class="ni" onclick="nav('docs')"><span class="material-icons-round">folder_special</span> Expedientes <div class="nbadge" id="n-pnd">0</div></div>
+          <div class="ni" onclick="nav('flow')"><span class="material-icons-round">account_tree</span> Procesos Core</div>
+        </div>
+        <div class="nav-sec"><div class="nav-sec-lbl">Gestión</div>
+          <div class="ni" onclick="nav('cli')"><span class="material-icons-round">corporate_fare</span> Clientes</div>
+          <div class="ni" onclick="nav('rep')"><span class="material-icons-round">analytics</span> Reportes</div>
+          <div class="ni" onclick="nav('org')"><span class="material-icons-round">schema</span> Estructura Org</div>
+        </div>
+        <div class="nav-sec"><div class="nav-sec-lbl">Sistema</div>
+          <div class="ni" onclick="nav('sec')"><span class="material-icons-round">security</span> Seguridad</div>
+          <div class="ni" onclick="nav('set')"><span class="material-icons-round">settings</span> Configuración</div>
+        </div>
+      </div>
+      <div class="sb-ft"><div class="u-info"><div class="u-av">A</div><div style="flex:1"><div class="u-name">Admin Ops</div><div class="u-role">Director General</div></div><span class="material-icons-round" style="color:var(--tm);font-size:18px" onclick="logout()">logout</span></div></div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+      <div class="topbar">
+        <button class="hbtn" onclick="tgSb()"><span class="material-icons-round">menu</span></button>
+        <div class="tb-title" id="tbt">Panel de Control</div>
+        <div class="srch"><span class="material-icons-round">search</span><input type="text" placeholder="Buscar expedientes, clientes..." /></div>
+        <div class="tb-acts">
+          <button class="ic-btn" onclick="togNot()"><span class="material-icons-round">notifications</span><div class="ndot"></div></button>
+        </div>
+      </div>
+
+      <!-- PAGE: DASHBOARD -->
+      <div id="pg-dash" class="pg pc on">
+        <div class="sg">
+          <div class="sc"><div class="si b"><span class="material-icons-round">inventory_2</span></div><div><div class="sv" id="d-tot">0</div><div class="sl">Total Expedientes</div><div class="sd up">↑ 12% este mes</div></div></div>
+          <div class="sc"><div class="si a"><span class="material-icons-round">pending_actions</span></div><div><div class="sv" id="d-pnd">0</div><div class="sl">En Proceso</div><div class="sd">Conservación/Digitalización</div></div></div>
+          <div class="sc"><div class="si g"><span class="material-icons-round">cloud_done</span></div><div><div class="sv" id="d-cld">0</div><div class="sl">En Nube Segura</div><div class="sd up">↑ 450 GB Almacenados</div></div></div>
+          <div class="sc"><div class="si p"><span class="material-icons-round">corporate_fare</span></div><div><div class="sv">12</div><div class="sl">Clientes Activos</div><div class="sd up">↑ 2 Nuevos</div></div></div>
+        </div>
+        <div class="g2">
+          <div class="card">
+            <div class="stit"><span class="material-icons-round">insights</span> Flujo de Digitalización (Últ. 7 días)</div>
+            <div class="cbars" id="d-chart"></div>
+          </div>
+          <div class="card">
+            <div class="stit" style="justify-content:space-between"><div style="display:flex;align-items:center;gap:10px"><span class="material-icons-round">history</span> Actividad Reciente</div><button class="abt" onclick="nav('docs')">Ver Todos</button></div>
+            <div id="d-act"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: EXPEDIENTES -->
+      <div id="pg-docs" class="pg pc">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+          <div class="stit" style="margin:0"><span class="material-icons-round">folder_special</span> Gestión de Expedientes</div>
+          <button class="btn btn-p" onclick="oMo('mo-nw')"><span class="material-icons-round">add</span> Nuevo Ingreso</button>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden">
+          <div style="padding:16px 20px;border-bottom:1px solid var(--bo);display:flex;gap:12px;background:rgba(255,255,255,.02)">
+            <input type="text" id="df-q" class="fc" placeholder="Filtrar por código o cliente..." style="width:260px;padding:8px 14px" onkeyup="rdExps()" />
+            <select id="df-s" class="fc" style="width:200px;padding:8px 14px" onchange="rdExps()">
+              <option value="all">Todas las Fases</option>
+              <option value="0">1. Recepción</option>
+              <option value="1">2. Diagnóstico</option>
+              <option value="2">3. Limpieza</option>
+              <option value="3">4. Conservación</option>
+              <option value="4">5. Restauración</option>
+              <option value="5">6. Digitalización</option>
+              <option value="6">7. Indexación</option>
+              <option value="7">8. Nube/Consulta</option>
+              <option value="8">9. Disposición Final</option>
+            </select>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="dt">
+              <thead><tr><th>Código / ID</th><th>Cliente</th><th>Tipo Doc</th><th>Fase Actual</th><th>Progreso</th><th>Acciones</th></tr></thead>
+              <tbody id="tb-exp"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: PROCESOS CORE (FLUJO) -->
+      <div id="pg-flow" class="pg pc">
+        <div class="stit"><span class="material-icons-round">account_tree</span> Centro de Procesamiento Core</div>
+        <div class="card" style="margin-bottom:20px;background:linear-gradient(to right,var(--card),var(--card2))">
+          <p style="font-size:14px;color:var(--ts);margin-bottom:20px;max-width:800px;line-height:1.6">Seleccione un expediente pendiente para avanzar en el Pipeline de 9 pasos según los procedimientos operativos estándar.</p>
+          <div class="fg"><label class="fl">Seleccionar Expediente en Proceso</label>
+            <select class="fc" id="f-sel" onchange="ldFlw()"><option value="">-- Seleccione --</option></select>
+          </div>
+        </div>
+        <div id="f-wrk" style="display:none">
+          <div class="psteps" id="f-stps"></div>
+          <div class="g2">
+            <div class="card" id="f-c1"></div>
+            <div class="card" id="f-c2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: CLIENTES -->
+      <div id="pg-cli" class="pg pc">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+          <div class="stit" style="margin:0"><span class="material-icons-round">corporate_fare</span> Entidades y Clientes</div>
+          <button class="btn btn-p"><span class="material-icons-round">add</span> Alta Cliente</button>
+        </div>
+        <div class="cg">
+          <div class="cc"><div class="cicon">🏛️</div><div class="cname">Ministerio de Cultura</div><div class="ccnt">450 Expedientes</div></div>
+          <div class="cc"><div class="cicon">⚖️</div><div class="cname">Corte Suprema</div><div class="ccnt">1,200 Expedientes</div></div>
+          <div class="cc"><div class="cicon">🏥</div><div class="cname">Hospital Nacional</div><div class="ccnt">850 Expedientes</div></div>
+          <div class="cc"><div class="cicon">🏦</div><div class="cname">Banco Central</div><div class="ccnt">320 Expedientes</div></div>
+          <div class="cc"><div class="cicon">🎓</div><div class="cname">Universidad Estatal</div><div class="ccnt">150 Expedientes</div></div>
+          <div class="cc"><div class="cicon">🏢</div><div class="cname">Notaría Pública 42</div><div class="ccnt">90 Expedientes</div></div>
+        </div>
+      </div>
+
+      <!-- PAGE: REPORTES -->
+      <div id="pg-rep" class="pg pc">
+        <div class="stit"><span class="material-icons-round">analytics</span> Reportes y Auditoría</div>
+        <div class="g2">
+          <div class="card">
+            <div class="stit"><span class="material-icons-round">pie_chart</span> Estado Global del Archivo</div>
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px"><span>Digitalizados (Nube)</span><span style="font-weight:700">65%</span></div><div class="pb"><div class="pf pf-b" style="width:65%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px"><span>En Proceso Físico</span><span style="font-weight:700">20%</span></div><div class="pb"><div class="pf pf-a" style="width:20%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px"><span>Destrucción Segura</span><span style="font-weight:700">15%</span></div><div class="pb"><div class="pf pf-p" style="width:15%"></div></div></div>
+            </div>
+            <button class="btn btn-s" style="margin-top:24px;width:100%;justify-content:center"><span class="material-icons-round">download</span> Exportar Informe Ejecutivo (PDF)</button>
+          </div>
+          <div class="card">
+            <div class="stit"><span class="material-icons-round">list_alt</span> Log de Auditoría Reciente</div>
+            <div id="r-log"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: ORG -->
+      <div id="pg-org" class="pg pc">
+        <div class="stit"><span class="material-icons-round">schema</span> Estructura Organizacional</div>
+        <div class="card" style="padding:40px 20px;overflow-x:auto">
+          <div class="org">
+            <div class="onode top"><div class="ont">Gerencia General</div><div class="ons">Dirección Estratégica</div></div>
+            <div class="oline"></div>
+            <div class="org-lvl" style="margin-bottom:0">
+              <div style="display:flex;flex-direction:column;align-items:center">
+                <div class="onode"><div class="ont">Dpto. Físico</div><div class="ons">Recepción / Conservación</div></div>
+                <div class="oline"></div>
+                <div class="org-lvl">
+                  <div class="onode" style="background:rgba(255,255,255,.02);min-width:100px"><div class="ont">Recepción</div></div>
+                  <div class="onode" style="background:rgba(255,255,255,.02);min-width:100px"><div class="ont">Laboratorio</div></div>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center">
+                <div class="onode"><div class="ont">Dpto. Digital</div><div class="ons">Escaneo / Nube / Index</div></div>
+                <div class="oline"></div>
+                <div class="org-lvl">
+                  <div class="onode" style="background:rgba(255,255,255,.02);min-width:100px"><div class="ont">Centro Escaneo</div></div>
+                  <div class="onode" style="background:rgba(255,255,255,.02);min-width:100px"><div class="ont">Data Center</div></div>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center">
+                <div class="onode"><div class="ont">Dpto. Admin</div><div class="ons">RRHH / Comercial / Legal</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: SECURITY -->
+      <div id="pg-sec" class="pg pc">
+        <div class="stit"><span class="material-icons-round">security</span> Seguridad y Acceso</div>
+        <div class="g2">
+          <div class="card">
+            <div class="stit"><span class="material-icons-round">admin_panel_settings</span> Políticas de Sistema</div>
+            <div class="seci"><div><div style="font-size:14px;font-weight:600">Autenticación de 2 Factores (2FA)</div><div style="font-size:12px;color:var(--tm)">Requerido para todo el personal operativo</div></div><div class="tgl on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="seci"><div><div style="font-size:14px;font-weight:600">Encriptación en Reposo (AES-256)</div><div style="font-size:12px;color:var(--tm)">Para documentos digitales almacenados</div></div><div class="tgl on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="seci"><div><div style="font-size:14px;font-weight:600">Bloqueo por Inactividad</div><div style="font-size:12px;color:var(--tm)">Cerrar sesión tras 15 minutos</div></div><div class="tgl on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="seci"><div><div style="font-size:14px;font-weight:600">Auditoría Estricta (Inmutable)</div><div style="font-size:12px;color:var(--tm)">Registrar cada acceso a expediente</div></div><div class="tgl on" onclick="this.classList.toggle('on')"></div></div>
+          </div>
+          <div class="card">
+            <div class="stit"><span class="material-icons-round">badge</span> Gestión de Roles (RBAC)</div>
+            <table class="dt">
+              <tr><td>Administrador</td><td>Acceso Total</td><td><button class="abt">Editar</button></td></tr>
+              <tr><td>Restaurador</td><td>Fases 1-4</td><td><button class="abt">Editar</button></td></tr>
+              <tr><td>Operador Scanner</td><td>Fase 5-6</td><td><button class="abt">Editar</button></td></tr>
+              <tr><td>Cliente (Solo Lectura)</td><td>Consulta Nube</td><td><button class="abt">Editar</button></td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL NUEVO EXPEDIENTE -->
+  <div id="mo-nw" class="mo">
+    <div class="md">
+      <button class="md-close" onclick="cMo('mo-nw')"><span class="material-icons-round">close</span></button>
+      <div class="md-title"><span class="material-icons-round">note_add</span> Recepción de Expediente</div>
+      <div class="fg"><label class="fl">Cliente / Entidad Propietaria</label>
+        <select class="fc" id="nw-cli">
+          <option>Ministerio de Cultura</option><option>Corte Suprema</option><option>Hospital Nacional</option><option>Banco Central</option>
+        </select>
+      </div>
+      <div class="fg"><label class="fl">Tipo de Documento</label>
+        <select class="fc" id="nw-typ">
+          <option>Historico / Patrimonial</option><option>Legal / Judicial</option><option>Clínico / Médico</option><option>Contable / Financiero</option>
+        </select>
+      </div>
+      <div class="fg"><label class="fl">Volumen Estimado (Folios)</label><input type="number" class="fc" id="nw-vol" value="100" /></div>
+      <div class="fg"><label class="fl">Observaciones de Recepción</label><textarea class="fc" id="nw-obs" placeholder="Ej: Cajas con polvo, humedad visible..."></textarea></div>
+      <div class="md-ft">
+        <button class="btn btn-s" onclick="cMo('mo-nw')">Cancelar</button>
+        <button class="btn btn-p" onclick="addExp()">Registrar Ingreso</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tc"></div>
+  <script>
+    /* STATE */
+    const S = {
+      docs:[
+        {id:'EXP-2023-0891',cli:'Ministerio de Cultura',typ:'Historico',vol:450,fase:0,prog:10,obs:''},
+        {id:'EXP-2023-0892',cli:'Corte Suprema',typ:'Legal',vol:1200,fase:4,prog:55,obs:''},
+        {id:'EXP-2023-0893',cli:'Hospital Nacional',typ:'Clínico',vol:320,fase:8,prog:100,obs:''}
+      ],
+      fases:['Recepción','Diagnóstico','Limpieza','Conservación','Restauración','Digitalización','Indexación','Nube/Consulta','Disposición Final'],
+      aud:[], cpag:'dash'
+    };
+    function logA(msg){ S.aud.unshift({d:new Date().toLocaleString(),m:msg}); rdLog(); }
+    
+    /* NAV */
+    function nav(p){
+      document.querySelectorAll('.pg').forEach(el=>el.classList.remove('on'));
+      document.querySelectorAll('.ni').forEach(el=>el.classList.remove('on'));
+      document.getElementById('pg-'+p).classList.add('on');
+      event.currentTarget.classList.add('on');
+      S.cpag = p;
+      if(p==='dash') rdDash();
+      if(p==='docs') rdExps();
+      if(p==='flow') ldFlwOpts();
+    }
+    function tgSb(){ document.getElementById('sb').classList.toggle('op'); }
+    
+    /* MODALS & TOAST */
+    function oMo(id){ document.getElementById(id).classList.add('op'); }
+    function cMo(id){ document.getElementById(id).classList.remove('op'); }
+    function tst(m,t='ok'){
+      const tc = document.getElementById('tc');
+      const d = document.createElement('div');
+      d.className = `tst ${t}`;
+      let ic = 'check_circle'; if(t==='er')ic='error'; if(t==='in')ic='info'; if(t==='wa')ic='warning';
+      d.innerHTML = `<span class="material-icons-round">${ic}</span>${m}`;
+      tc.appendChild(d);
+      setTimeout(()=>{ d.style.opacity=0; setTimeout(()=>d.remove(),300); }, 3000);
+    }
+    
+    /* LOGIC */
+    function rdExps(){
+      const tb = document.getElementById('tb-exp'); tb.innerHTML='';
+      const q = document.getElementById('df-q').value.toLowerCase();
+      const fs = document.getElementById('df-s').value;
+      let dcs = S.docs.filter(d => (d.id.toLowerCase().includes(q) || d.cli.toLowerCase().includes(q)) && (fs==='all' || d.fase==fs));
+      dcs.forEach(d => {
+        let pb = `pf-b`; if(d.fase>4) pb='pf-p'; if(d.fase==8) pb='pf-g';
+        tb.innerHTML += `<tr>
+          <td><strong>${d.id}</strong></td><td>${d.cli}</td><td><span class="tbg doc">${d.typ}</span></td>
+          <td><div class="dstat"><div class="dot dot-b"></div>${S.fases[d.fase]}</div></td>
+          <td style="width:200px"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px"><span>Fase ${d.fase+1}/9</span><span>${d.prog}%</span></div><div class="pb"><div class="pf ${pb}" style="width:${d.prog}%"></div></div></td>
+          <td><button class="abt" onclick="S.docs.splice(S.docs.indexOf(this),1);rdExps();tst('Eliminado','er')"><span class="material-icons-round">delete</span></button></td>
+        </tr>`;
+      });
+      document.getElementById('n-pnd').innerText = S.docs.filter(x=>x.fase<8).length;
+    }
+    
+    function addExp(){
+      const id = 'EXP-'+new Date().getFullYear()+'-'+Math.floor(Math.random()*9000+1000);
+      S.docs.unshift({id, cli:document.getElementById('nw-cli').value, typ:document.getElementById('nw-typ').value, vol:document.getElementById('nw-vol').value, fase:0, prog:5, obs:document.getElementById('nw-obs').value});
+      cMo('mo-nw'); tst('Expediente '+id+' registrado.'); logA('Nuevo ingreso: '+id);
+      if(S.cpag==='docs') rdExps(); if(S.cpag==='dash') rdDash();
+    }
+    
+    /* FLOW (CORE) */
+    function ldFlwOpts(){
+      const s = document.getElementById('f-sel'); s.innerHTML='<option value="">-- Seleccione Expediente --</option>';
+      S.docs.filter(d=>d.fase<8).forEach((d,i) => {
+        s.innerHTML += `<option value="${d.id}">${d.id} - ${d.cli} (Fase Actual: ${S.fases[d.fase]})</option>`;
+      });
+    }
+    let cExp = null;
+    function ldFlw(){
+      const id = document.getElementById('f-sel').value;
+      if(!id){ document.getElementById('f-wrk').style.display='none'; return; }
+      cExp = S.docs.find(x=>x.id===id);
+      document.getElementById('f-wrk').style.display='block';
+      rdFlwStp();
+    }
+    function rdFlwStp(){
+      let h = '';
+      S.fases.forEach((f,i) => {
+        let c = 'pnd'; if(i<cExp.fase) c='done'; if(i===cExp.fase) c='cur';
+        h += `<div class="psi ${c}"><div class="pnum">${i<cExp.fase?'✓':i+1}</div><div class="plbl">${f}</div></div>`;
+      });
+      document.getElementById('f-stps').innerHTML = h;
+      
+      let c1='', c2='';
+      if(cExp.fase===0){ // Recepción
+        c1=`<div class="stit"><span class="material-icons-round">inventory_2</span> Fase 1: Recepción</div><p style="font-size:13px;color:var(--tm);margin-bottom:16px">Verificación de volumen y estado general inicial.</p>
+        <div class="chkl"><label class="chi ck"><div class="chb"></div><div class="chlbl">Ingreso al sistema (Hecho)</div></label><label class="chi" onclick="this.classList.toggle('ck')"><div class="chb"></div><div class="chlbl">Pesaje y conteo de folios inicial</div></label><label class="chi" onclick="this.classList.toggle('ck')"><div class="chb"></div><div class="chlbl">Asignación de código de barras físico</div></label></div>`;
+        c2=`<div class="stit"><span class="material-icons-round">qr_code_scanner</span> Etiquetado</div><div class="upz dv"><div class="uic"><span class="material-icons-round">print</span></div><div class="utit">Imprimir Etiquetas</div><div class="usub">Código: ${cExp.id}</div><button class="btn btn-p" onclick="nxFase()">Imprimir y Avanzar Fase</button></div>`;
+      }else if(cExp.fase===1){ // Diagnostico
+        c1=`<div class="stit"><span class="material-icons-round">biotech</span> Fase 2: Diagnóstico de Estado</div><p style="font-size:13px;color:var(--tm);margin-bottom:16px">Análisis biológico y estructural del papel.</p>
+        <div class="chkl"><label class="chi" onclick="this.classList.toggle('ck')"><div class="chb"></div><div class="chlbl">Prueba de acidez (pH)</div></label><label class="chi" onclick="this.classList.toggle('ck')"><div class="chb"></div><div class="chlbl">Detección de hongos/microorganismos</div></label><label class="chi" onclick="this.classList.toggle('ck')"><div class="chb"></div><div class="chlbl">Evaluación de fragilidad mecánica</div></label></div>`;
+        c2=`<div class="stit"><span class="material-icons-round">summarize</span> Reporte de Diagnóstico</div><textarea class="fc" placeholder="Ingrese resultados del diagnóstico..."></textarea><button class="btn btn-p" style="margin-top:16px;width:100%;justify-content:center" onclick="nxFase()">Generar Ficha y Avanzar</button>`;
+      }else if(cExp.fase===5){ // Digitalizacion
+        c1=`<div class="stit"><span class="material-icons-round">document_scanner</span> Fase 6: Digitalización</div><p style="font-size:13px;color:var(--tm);margin-bottom:16px">Escaneo de alta resolución y control de calidad (QC).</p>
+        <div class="chkl"><label class="chi" onclick="this.classList.toggle('ck')"><div class="chb"></div><div class="chlbl">Calibración de escáner planetario</div></label><label class="chi" onclick="this.classList.toggle('ck')"><div class="chb"></div><div class="chlbl">Captura de imágenes (TIFF/PDF/A)</div></label><label class="chi" onclick="this.classList.toggle('ck')"><div class="chb"></div><div class="chlbl">Control de calidad (Nitidez, color, recorte)</div></label></div>`;
+        c2=`<div class="stit"><span class="material-icons-round">cloud_upload</span> Subir Lote Digital</div><div class="upz"><div class="uic"><span class="material-icons-round">upload_file</span></div><div class="utit">Arrastre archivos aquí</div><div class="usub">Formatos: PDF, TIFF, JPG</div><button class="btn btn-s" onclick="nxFase()">Simular Subida y Avanzar</button></div>`;
+      }else if(cExp.fase===7){ // Nube
+        c1=`<div class="stit"><span class="material-icons-round">cloud_done</span> Fase 8: Almacenamiento en Nube</div><p style="font-size:13px;color:var(--tm);margin-bottom:16px">Transferencia segura y encriptada al Cloud de DocuGuard.</p>
+        <div class="chkl"><label class="chi" onclick="this.classList.toggle('ck')"><div class="chb"></div><div class="chlbl">Aplicar encriptación AES-256</div></label><label class="chi" onclick="this.classList.toggle('ck')"><div class="chb"></div><div class="chlbl">Verificación de integridad (Hash SHA-256)</div></label><label class="chi" onclick="this.classList.toggle('ck')"><div class="chb"></div><div class="chlbl">Asignación de permisos de cliente</div></label></div>`;
+        c2=`<div class="stit"><span class="material-icons-round">gpp_good</span> Nube Segura</div><div style="text-align:center;padding:20px"><span class="material-icons-round" style="font-size:64px;color:var(--ag);margin-bottom:16px">cloud_sync</span><p style="font-size:14px;color:var(--ts)">Archivos listos para transferencia segura.</p><button class="btn btn-p" style="margin-top:20px" onclick="nxFase()">Transferir a Servidor Central</button></div>`;
+      }else{
+        c1=`<div class="stit"><span class="material-icons-round">pending_actions</span> Fase ${cExp.fase+1}: ${S.fases[cExp.fase]}</div><p style="font-size:13px;color:var(--tm)">Ejecute los procedimientos estándar para esta fase en el área física/digital correspondiente.</p>`;
+        c2=`<div class="stit"><span class="material-icons-round">check_circle</span> Confirmación</div><button class="btn btn-p" onclick="nxFase()">Marcar Fase como Completada</button>`;
+      }
+      document.getElementById('f-c1').innerHTML=c1; document.getElementById('f-c2').innerHTML=c2;
+    }
+    function nxFase(){
+      if(cExp.fase < 8){
+        logA(`Fase ${S.fases[cExp.fase]} completada en ${cExp.id}`);
+        cExp.fase++;
+        cExp.prog = Math.round((cExp.fase/8)*100);
+        tst('Fase Avanzada con éxito.');
+        rdFlwStp(); rdDash();
+      }else{
+        tst('Proceso completo.','wa');
+      }
+    }
+    
+    /* DASHBOARD */
+    function rdDash(){
+      document.getElementById('d-tot').innerText = S.docs.length;
+      document.getElementById('d-pnd').innerText = S.docs.filter(x=>x.fase<8).length;
+      document.getElementById('d-cld').innerText = S.docs.filter(x=>x.fase>=7).length;
+      
+      let h='';
+      S.aud.slice(0,5).forEach(a=>{
+        h+=`<div class="ni2"><div class="nd2" style="background:rgba(0,212,255,.1);color:var(--a1)"><span class="material-icons-round">history</span></div><div><div class="nm">${a.m}</div><div class="nt">${a.d}</div></div></div>`;
+      });
+      document.getElementById('d-act').innerHTML = h || '<p style="color:var(--tm);font-size:13px">Sin actividad.</p>';
+      
+      // Chart
+      let c = document.getElementById('d-chart'); c.innerHTML='';
+      [45, 60, 30, 85, 50, 90, 75].forEach((v,i)=>{
+        c.innerHTML+=`<div class="cbc"><div class="cb" style="height:${v}%" data-val="${v} Docs"></div><div class="clbl">D${i+1}</div></div>`;
+      });
+    }
+    function rdLog(){
+      const lg = document.getElementById('r-log'); if(!lg)return;
+      lg.innerHTML = '';
+      S.aud.forEach(a=>{
+        lg.innerHTML+=`<div class="ni2" style="padding:10px 0"><div class="nd2" style="background:rgba(255,255,255,.05);color:var(--ts);width:28px;height:28px;font-size:14px"><span class="material-icons-round">fingerprint</span></div><div><div class="nm" style="font-size:12px">${a.m}</div><div class="nt">${a.d} • Sistema / Usuario</div></div></div>`;
+      });
+    }
+    
+    /* LOGIN SEC */
+    function lgnStep2(){
+      document.getElementById('lf1').style.display='none';
+      document.getElementById('lf2').style.display='block';
+    }
+    function lgnBack(){
+      document.getElementById('lf2').style.display='none';
+      document.getElementById('lf1').style.display='block';
+    }
+    function tfaNext(el, idx){
+      if(el.value.length===1){
+        const n = el.nextElementSibling;
+        if(n) n.focus();
+        else doLgn();
+      }
+    }
+    function doLgn(){
+      document.getElementById('lgn').classList.remove('v');
+      logA('Inicio de sesión seguro.'); rdDash();
+    }
+    function logout(){
+      document.getElementById('lgn').classList.add('v');
+      lgnBack();
+    }
+    
+    // Init
+    rdDash();
+    rdExps();
+    rdLog();
+  </script>
+</body>
+</html>
